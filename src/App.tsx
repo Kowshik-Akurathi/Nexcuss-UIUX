@@ -8,7 +8,8 @@ import { initInstallTracker } from "@/opencode/install/store";
 import OpenCodeScreen from "@/opencode/screens";
 import InstallTracker from "@/opencode/install/InstallTracker";
 import { InstallPill } from "@/opencode/install/InstallTracker";
-import { NexussLogo } from "@/components/admin/NexussLogo";
+import ThemeLogo from "@/components/ThemeLogo";
+import AppRouteController from "@/components/AppRouteController";
 
 /**
  * Nexuss internal application shell (prototype).
@@ -49,7 +50,7 @@ function MainApp() {
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
 
   return (
-    <div className="flex h-screen supports-[height:100dvh]:h-dvh overflow-hidden bg-background text-foreground">
+    <div className="main-app flex h-screen supports-[height:100dvh]:h-dvh overflow-hidden bg-background text-foreground">
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       {ready ? (
         view === "chat" ? (
@@ -88,7 +89,7 @@ function SignedOutScreen() {
   return (
     <div className="flex h-screen supports-[height:100dvh]:h-dvh items-center justify-center bg-background px-6 text-foreground">
       <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-center shadow-2xl">
-        <NexussLogo size={40} color="currentColor" className="mx-auto text-foreground" />
+        <ThemeLogo alt="NEXUSS" className="mx-auto h-10 w-10 object-contain" />
         <h1 className="mt-4 text-sm font-semibold">You&apos;ve been signed out</h1>
         <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
           This prototype has no sign-in screen — jump straight back into the workspace to keep
@@ -109,5 +110,5 @@ function SignedOutScreen() {
 }
 
 export default function App() {
-  return <MainApp />;
+  return <AppRouteController app={<MainApp />} />;
 }

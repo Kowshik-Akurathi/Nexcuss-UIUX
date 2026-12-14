@@ -2,6 +2,8 @@
 
 import type { ReactNode } from "react";
 import { PanelLeftIcon } from "@/components/icons";
+import { Moon, Sun } from "@/components/landing/icons";
+import { useChatStore } from "@/store";
 import { useOpenCodeStore } from "../store";
 
 interface ScreenHeaderProps {
@@ -26,9 +28,11 @@ export default function ScreenHeader({
   showConnectionStatus = true,
 }: ScreenHeaderProps) {
   const connected = useOpenCodeStore((s) => s.status?.connected ?? false);
+  const theme = useChatStore((s) => s.theme);
+  const setTheme = useChatStore((s) => s.setTheme);
 
   return (
-    <header className="flex shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 py-3">
+    <header className="main-app__header flex shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 py-3">
       <div className="flex min-w-0 items-center gap-3">
         {onToggleSidebar && (
           <button
@@ -66,7 +70,19 @@ export default function ScreenHeader({
           </span>
         )}
       </div>
-      {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
+      <div className="flex shrink-0 items-center gap-2">
+        {actions}
+        <button
+          type="button"
+          onClick={() => void setTheme(theme === "dark" ? "light" : "dark")}
+          className="main-app__theme-toggle flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground hover:text-foreground"
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          aria-pressed={theme === "dark"}
+          title={theme === "dark" ? "Light mode" : "Dark mode"}
+        >
+          {theme === "dark" ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+        </button>
+      </div>
     </header>
   );
 }

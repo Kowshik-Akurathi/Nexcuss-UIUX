@@ -13,9 +13,11 @@ import {
   type ProviderType
 } from "@/types/providers";
 import {
-  SendIcon,
+  ArrowUpIcon,
   SquareIcon,
   PlusIcon,
+  MicIcon,
+  SparklesIcon,
   ChevronDownIcon,
   CheckIcon,
   TerminalIcon,
@@ -53,6 +55,13 @@ export default function ChatComposer({
     }
   }, [loading, disabled]);
 
+  useEffect(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+    textarea.style.height = "auto";
+    textarea.style.height = `${Math.min(textarea.scrollHeight, 192)}px`;
+  }, [text]);
+
   const blocked = !!loading || !!disabled;
 
   // Space reserved at the bottom of the composer for the on-screen keyboard
@@ -77,7 +86,7 @@ export default function ChatComposer({
   return (
     <form
       onSubmit={handleSubmit}
-      className="shrink-0 bg-background p-3 sm:p-4 dark:bg-[#0f0f0f]"
+      className="main-app__composer shrink-0 bg-background p-3 sm:p-4 dark:bg-[#0f0f0f]"
       style={
         keyboardInset > 0
           ? {
@@ -86,26 +95,23 @@ export default function ChatComposer({
           : undefined
       }
     >
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-2">
-        {/* Typing box — borderless and flat, no shadow. ONLY this area gets
-            the card background; the controls bar below stays flat. */}
-        <div className="flex flex-col rounded-3xl bg-card p-2.5 transition-all duration-150">
+      <div className="main-app__composer-wrap mx-auto flex w-full max-w-3xl flex-col">
+        {/* One continuous outer surface: the textarea itself stays transparent. */}
+        <div className="main-app__composer-shell flex flex-col rounded-[1.65rem] border border-border bg-card p-3 shadow-lg transition-all duration-150 focus-within:border-foreground/30 focus-within:shadow-xl sm:p-4">
           <textarea
             ref={textareaRef}
             value={text}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="What’s the mission?"
-            className="max-h-40 min-h-[44px] w-full resize-none bg-transparent px-3 py-2 text-xs font-sans leading-relaxed text-foreground placeholder-muted-foreground outline-none"
-            rows={Math.min(4, Math.max(1, Math.ceil(text.length / 80)))}
+            className="main-app__composer-textarea max-h-48 min-h-[96px] w-full resize-none bg-transparent px-2 py-1 text-sm font-sans leading-7 text-foreground placeholder:text-muted-foreground/80 outline-none sm:px-3"
+            rows={1}
             disabled={blocked}
             aria-label="Message input"
             style={{ outline: "none" }}
           />
-        </div>
-
-        {/* Composer Controls Bar — unchanged, no shadow/border */}
-        <div className="flex items-center justify-between gap-2 px-2">
+        {/* Composer controls remain inside the same rounded surface. */}
+        <div className="main-app__composer-toolbar mt-3 flex items-center justify-between gap-3 border-t border-border/70 pt-3">
           <div className="flex min-w-0 items-center gap-2">
             <AttachMenu
               onStartScreenShare={onStartScreenShare}
@@ -128,11 +134,33 @@ export default function ChatComposer({
           {/* Send / Stop Button — during generation the Send button becomes a
               Stop button that aborts the active request. It stays enabled so it
               is always tappable; the partial response is preserved on stop. */}
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="main-app__composer-tool hidden h-9 w-9 items-center justify-center rounded-xl text-muted-foreground transition-colors sm:flex"
+              title="Microphone input is not configured in this build"
+              aria-label="Microphone input unavailable"
+            >
+              <MicIcon className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="main-app__composer-tool hidden h-9 items-center gap-1.5 rounded-xl px-2.5 text-[11px] font-medium text-muted-foreground transition-colors sm:flex"
+              title="Reasoning controls are not configured in this build"
+              aria-label="Think control unavailable"
+            >
+              <SparklesIcon className="h-4 w-4" />
+              <span>Think</span>
+            </button>
           {blocked ? (
             <button
               type="button"
               onClick={onStop}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-foreground text-background transition-all hover:opacity-90 active:scale-95 cursor-pointer"
+              className="main-app__send-button flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-all hover:opacity-90 active:scale-95 cursor-pointer"
               title="Stop generating"
               aria-label="Stop generating"
             >
@@ -142,18 +170,16 @@ export default function ChatComposer({
             <button
               type="submit"
               disabled={!text.trim()}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-foreground text-background transition-all hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
+              className="main-app__send-button flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-all hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
               title="Send message"
               aria-label="Send message"
             >
-              <SendIcon className="h-4 w-4" />
+              <ArrowUpIcon className="h-4 w-4" />
             </button>
           )}
+          </div>
         </div>
-
-        {/* Shortcuts notice */}
-        <p className="text-center text-[10px] font-mono text-muted-foreground opacity-80">
-        </p>
+        </div>
       </div>
     </form>
   );

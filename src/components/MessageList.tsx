@@ -7,7 +7,7 @@ import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { Message } from "@/types";
 import { useChatStore } from "@/store";
-import { NexussLogo } from "@/components/admin/NexussLogo";
+import ThemeLogo from "@/components/ThemeLogo";
 import TerminalConnectCard from "@/components/TerminalConnectCard";
 import { TERMINAL_CONNECT_REQUIRED_MESSAGE } from "@/workspace/terminalConnection";
 
@@ -185,7 +185,7 @@ export default function MessageList({
 if (messages.length === 0 && !loading && !isStreaming) {
     return (
       <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col items-center justify-center px-6 py-12 text-center">
-        <NexussLogo size={64} className="mb-4" />
+        <ThemeLogo alt="NEXUSS" className="mb-4 h-16 w-16 object-contain" />
         <h2 className="text-xl font-bold tracking-tight text-foreground font-sans">
           What&apos;s on your mind today?
         </h2>
@@ -226,7 +226,7 @@ if (messages.length === 0 && !loading && !isStreaming) {
         {loading && !isStreaming && (
           <div className="flex items-center gap-3 self-start max-w-[90%]">
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-card border border-border">
-              <img src="/nexuss-logo.png" alt="NEXUSS" className="w-4 h-4 object-contain" />
+              <ThemeLogo alt="NEXUSS" className="h-4 w-4 object-contain" />
             </div>
             <div className="flex items-center gap-2 rounded-2xl rounded-tl-sm border border-border bg-card px-4 py-3">
               <ThinkingIndicator />
@@ -267,7 +267,7 @@ const MessageItem = memo(function MessageItem(props: MessageActionProps) {
     >
       {isAssistant && (
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-card border border-border mt-1">
-          <img src="/nexuss-logo.png" alt="NEXUSS" className="w-4 h-4 object-contain" />
+          <ThemeLogo alt="NEXUSS" className="h-4 w-4 object-contain" />
         </div>
       )}
 

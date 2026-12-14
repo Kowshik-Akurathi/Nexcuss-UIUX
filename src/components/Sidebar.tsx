@@ -11,6 +11,7 @@ import SidebarNavigation from "@/components/SidebarNavigation";
 import OpenCodeNav from "@/components/OpenCodeNav";
 import RecentChats from "@/components/RecentChats";
 import UserProfile from "@/components/UserProfile";
+import ThemeLogo from "@/components/ThemeLogo";
 import {
   SearchIcon,
   PanelLeftIcon
@@ -116,22 +117,26 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       {/* Sidebar Container with Smooth Slide Animation */}
       <aside
         aria-hidden={!isOpen}
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-border bg-card text-card-foreground transition-all duration-300 ease-in-out lg:static lg:z-auto shrink-0 shadow-lg lg:shadow-none overflow-hidden ${
+        className={`main-app__sidebar fixed inset-y-0 left-0 z-50 flex flex-col border-border bg-card text-card-foreground transition-all duration-300 ease-in-out lg:static lg:z-auto shrink-0 shadow-lg lg:shadow-none overflow-hidden ${
           isOpen
             ? "w-72 max-w-[85vw] border-r opacity-100 translate-x-0"
             : "w-0 max-w-0 border-r-0 opacity-0 -translate-x-full pointer-events-none"
         }`}
       >
         {/* Header - Branding + Collapse */}
-<button
-  type="button"
-  onClick={onClose}
-  title="Close sidebar"
-  aria-label="Close sidebar"
-  className="ml-auto h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
->
-  <PanelLeftIcon className="h-4 w-4" />
-</button>
+        <div className="main-app__sidebar-brand flex shrink-0 items-center gap-2.5 px-4 pb-4 pt-5">
+          <ThemeLogo alt="NEXUSS" className="h-7 w-7 object-contain" />
+          <span className="text-xs font-bold uppercase tracking-[0.22em] text-foreground">NEXUSS</span>
+          <button
+            type="button"
+            onClick={onClose}
+            title="Close sidebar"
+            aria-label="Close sidebar"
+            className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+          >
+            <PanelLeftIcon className="h-4 w-4" />
+          </button>
+        </div>
 
         {/* Search */}
         <div className="shrink-0 px-3 pb-3">

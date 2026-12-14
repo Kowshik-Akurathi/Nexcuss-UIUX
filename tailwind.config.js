@@ -10,6 +10,11 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        base: "hsl(var(--base))",
+        surface: "hsl(var(--surface))",
+        elevated: "hsl(var(--elevated))",
+        inset: "hsl(var(--inset))",
+        line: "hsl(var(--line))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
@@ -43,6 +48,14 @@ module.exports = {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))"
+      },
+      boxShadow: {
+        neu: "var(--shadow-n1)",
+        "neu-sm": "var(--shadow-n1-sm)",
+        "neu-lg": "var(--shadow-n2)",
+        inset: "var(--shadow-inset-sm)",
+        "inset-sm": "var(--shadow-inset-sm)",
+        btn: "var(--shadow-btn)"
       },
       borderRadius: {
         xl: `calc(var(--radius) - 1px)`,

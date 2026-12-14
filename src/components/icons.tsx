@@ -110,6 +110,36 @@ export function SendIcon({ className }: IconProps) {
   );
 }
 
+export function ArrowUpIcon({ className }: IconProps) {
+  return (
+    <Icon className={className}>
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </Icon>
+  );
+}
+
+export function MicIcon({ className }: IconProps) {
+  return (
+    <Icon className={className}>
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5 11a7 7 0 0 0 14 0" />
+      <path d="M12 18v3" />
+      <path d="M8 21h8" />
+    </Icon>
+  );
+}
+
+export function SparklesIcon({ className }: IconProps) {
+  return (
+    <Icon className={className}>
+      <path d="m12 3-1.2 4.1L7 8.5l3.8 1.4L12 14l1.2-4.1L17 8.5l-3.8-1.4Z" />
+      <path d="m19 14-.7 2.3L16 17l2.3.7L19 20l.7-2.3L22 17l-2.3-.7Z" />
+      <path d="m5 14-.6 1.9L2.5 16.5l1.9.6L5 19l.6-1.9 1.9-.6-1.9-.6Z" />
+    </Icon>
+  );
+}
+
 export function SquareIcon({ className }: IconProps) {
   return (
     <Icon className={className}>
