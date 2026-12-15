@@ -45,9 +45,9 @@ export default function HeroSection({ onNavigateAuth, onNavigateApp }: HeroSecti
             className="nex-enter mt-6 text-4xl font-extrabold leading-[1.04] tracking-tight text-foreground sm:text-6xl lg:text-[4.4rem]"
             style={{ animationDelay: "140ms" }}
           >
-            Think Faster.
+            One assistant.
             <br />
-            <span className="nex-text-gradient">Build Smarter.</span>
+            <span className="nex-text-gradient">Your entire digital world.</span>
           </h1>
 
           <p
